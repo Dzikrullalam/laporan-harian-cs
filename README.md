@@ -94,28 +94,24 @@ Aturan Firestore memvalidasi tipe dan rentang angka, tanggal, panjang catatan, s
 
 Pemilik project dapat mengubah `active` menjadi `false` pada dokumen workspace melalui Firebase Console untuk menutup aplikasi sementara. Pengguna aplikasi tidak dapat mengubah pengaturan tersebut.
 
-## Deploy pembaruan
+## Kolaborasi dan Firebase Hosting
 
-Tidak diperlukan proses build frontend. Hosting hanya memublikasikan folder `public/`.
-
-Dengan Node.js yang didukung Firebase CLI:
+Clone repo privat dengan akun GitHub yang punya akses, lalu siapkan branch sendiri.
 
 ```sh
-npm ci
-npx -y firebase-tools@latest login
-npm run deploy
-```
-
-Alternatif Cloud Shell: upload `firebase-hosting.zip`, lalu:
-
-```sh
-mkdir -p laporan-harian-cs
-unzip -o firebase-hosting.zip -d laporan-harian-cs
+git clone https://github.com/Dzikrullalam/laporan-harian-cs.git
 cd laporan-harian-cs
-npx -y firebase-tools@latest deploy --only firestore,hosting --project laporan-harian-cs-1189f
+npm ci
+git switch -c fitur/nama-perubahan
 ```
 
-Tidak perlu `firebase init`. Deploy tidak menghapus workspace atau laporan yang sudah ada.
+Stage file yang sudah ditinjau dengan `git add <file>`, lalu jalankan `npm run ship -- "Pesan commit"`. Perintah ini menguji perubahan, membuat commit, dan push branch kerja ketika semua tes lulus. Buka pull request (PR) ke `main` dan minta review dari anggota lain. Jika push ditolak, commit lokal tetap tersedia untuk dicoba kembali.
+
+GitHub Actions memeriksa sintaks, menjalankan tes UI, dan menguji Security Rules pada emulator. PR siap direview yang berasal dari branch repo ini mendapat preview Hosting setelah tes lulus. Tautannya tersedia di ringkasan run **Firebase Hosting Preview** dan berlaku tujuh hari. Preview memakai data demo dalam memori. Data preview kembali ke awal saat halaman dimuat ulang.
+
+Deploy production memerlukan PR yang digabung ke `main`, approval dari reviewer lain untuk commit terbaru PR, dan tes yang lulus pada commit hasil merge. Status terkini `main` diperiksa sesaat sebelum deploy. Owner mengaktifkan variabel Actions `FIREBASE_PRODUCTION_ENABLED` menjadi `true` setelah menyetujui deployment production pertama, lalu menggabungkan PR rilis yang sudah di-approve. Selama variabel bernilai `false`, workflow production dilewati.
+
+Paket GitHub saat ini belum menyediakan proteksi branch untuk repo privat ini. Gunakan PR dan review untuk setiap perubahan `main`. Pemeriksaan approval berlaku pada workflow deployment. Credential CI disimpan sebagai GitHub Actions Secret `FIREBASE_SERVICE_ACCOUNT_LAPORAN_HARIAN_CS_1189F`. Workflow CI hanya menerbitkan Hosting untuk project `laporan-harian-cs-1189f`. Akses repo cukup untuk pengembangan lokal dan preview. Anggota tidak perlu login Firebase atau mengunduh service-account key.
 
 ## Pemeriksaan lokal
 

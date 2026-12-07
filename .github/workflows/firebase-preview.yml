@@ -1,0 +1,46 @@
+name: Firebase Hosting Preview
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hosting-preview-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ github.sha }}
+  preview:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - name: Siapkan salinan preview
+        run: node scripts/prepare-hosting-preview.mjs "$RUNNER_TEMP/hosting-preview"
+      - name: Terbitkan ke channel preview
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_LAPORAN_HARIAN_CS_1189F }}
+          CHANNEL: pr-${{ github.event.pull_request.number || github.run_id }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$key"
+          unset FIREBASE_SERVICE_ACCOUNT
+          export GOOGLE_APPLICATION_CREDENTIALS="$key"
+          cd "$RUNNER_TEMP/hosting-preview"
+          "$GITHUB_WORKSPACE/node_modules/.bin/firebase" hosting:channel:deploy "$CHANNEL" --project laporan-harian-cs-1189f --expires 7d --non-interactive --json > "$RUNNER_TEMP/preview.json"
+          url=$(node -p 'Object.values(require(process.argv[1]).result)[0].url' "$RUNNER_TEMP/preview.json")
+          printf '[Buka preview Firebase Hosting](%s)\n' "$url" >> "$GITHUB_STEP_SUMMARY"

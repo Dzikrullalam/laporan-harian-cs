@@ -1,0 +1,66 @@
+name: Firebase Hosting Production
+on:
+  pull_request_target:
+    branches: [main]
+    types: [closed]
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: firebase-hosting-production
+  cancel-in-progress: false
+jobs:
+  approval:
+    if: github.event.pull_request.merged && vars.FIREBASE_PRODUCTION_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verifikasi approval untuk commit terakhir PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews" | jq -es --arg head "$PR_HEAD" --arg author "$PR_AUTHOR" '
+            add | map(select(
+              (.user.login | ascii_downcase) != ($author | ascii_downcase) and
+              (.author_association == "OWNER" or .author_association == "COLLABORATOR") and
+              (.state == "APPROVED" or .state == "CHANGES_REQUESTED" or .state == "DISMISSED")
+            )) | group_by(.user.login) | map(max_by(.id)) |
+            any(.state == "APPROVED" and .commit_id == $head)
+          '
+  test:
+    needs: approval
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ github.event.pull_request.merge_commit_sha }}
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - name: Terbitkan Hosting production
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_LAPORAN_HARIAN_CS_1189F }}
+        run: |
+          set -euo pipefail
+          if [[ "$(git rev-parse HEAD)" != "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.commit.sha')" ]]; then
+            echo 'Commit ini sudah digantikan oleh perubahan terbaru di main.'
+            exit 0
+          fi
+          unset GH_TOKEN
+          umask 077
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$key"
+          unset FIREBASE_SERVICE_ACCOUNT
+          GOOGLE_APPLICATION_CREDENTIALS="$key" ./node_modules/.bin/firebase deploy --only hosting --project laporan-harian-cs-1189f --non-interactive
