@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14392e"><meta name="description" content="Laporan harian dan evaluasi mingguan CS YAPEPAM.">
+<title>Laporan Harian CS · YAPEPAM</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>Laporan Harian CS <span>YAPEPAM</span></header>
+<main>
+<section id="accessPanel" class="card login">
+<h1 id="accessTitle">Membuka laporan…</h1>
+<p id="accessMessage" class="notice" role="status">Menghubungkan ke penyimpanan laporan bersama.</p>
+<button id="retryConnection" type="button" hidden>Coba lagi</button>
+</section>
+<section id="sessionPanel" hidden>
+<nav id="navigation" aria-label="Menu" hidden>
+<button data-page="daily" aria-current="true">Capaian Laporan</button>
+<button data-page="attendance">Kehadiran</button>
+<button data-page="form">Form Capaian</button>
+<button data-page="weekly">Evaluasi Mingguan</button>
+<button data-page="settings">Pengaturan</button>
+<button data-page="overall">Rekap Keseluruhan</button>
+</nav>
+<div id="message" class="notice" role="status"></div>
+<section id="screen"></section>
+</section>
+</main>
+<dialog id="detail" aria-label="Detail laporan"></dialog>
+<script type="module" src="/app.js"></script>
+<noscript>Aplikasi ini memerlukan JavaScript. Aktifkan JavaScript di browser Anda.</noscript>
+</body></html>

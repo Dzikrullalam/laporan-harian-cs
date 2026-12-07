@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laporan Harian CS</title>
+<style>
+:root{font:16px system-ui,sans-serif;color:#17372e;background:#f0f5f2;--accent:#17614c;--line:#d8e4de;--muted:#4a675c}
+*{box-sizing:border-box}body{margin:0}header{background:#14392e;color:white;padding:20px max(16px,calc((100vw - 1120px)/2));font-weight:750}header span{color:#b8e0d0;margin-left:12px;font-size:.85rem}
+main{max-width:1152px;margin:auto;padding:18px 16px 45px}h1{font-size:clamp(1.8rem,5vw,2.6rem);letter-spacing:-.035em;margin:.5em 0 .15em}h2{margin:0 0 12px}p,small{color:var(--muted)}nav,.toolbar,.actions{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:12px 0}label{display:grid;gap:5px;font-weight:600}button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);background:white;border-radius:8px;padding:9px 12px}button{cursor:pointer;font-weight:650}button:hover{border-color:var(--accent)}.primary,[aria-current=true]{background:var(--accent);border-color:var(--accent);color:white}
+.card,.metric{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.metric strong{display:block;font-size:1.65rem}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{border-bottom:1px solid var(--line);padding:10px;vertical-align:middle}th{background:#eaf4ef;font-size:.85rem;white-space:nowrap}.pill{background:#e5f3e9;border-radius:20px;padding:3px 8px;white-space:nowrap}.pending{background:#fff0d7;color:#764310}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.grid input,.grid textarea{width:100%}textarea{resize:vertical}.stack{display:grid;gap:14px}.notice{min-height:24px;margin:12px 0;color:#17614c}.notice.error{color:#a12929}dialog{width:min(850px,calc(100% - 24px));max-height:90vh;border:1px solid var(--line);border-radius:14px;padding:16px}dialog::backdrop{background:#082e23aa}details{padding:12px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:650}.wrap{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:500px){.toolbar label{flex:1 1 140px;min-width:0}.toolbar :is(select,input){width:100%}}
+</style>
+</head>
+<body>
+<header>Laporan Harian CS <span>YAPEPAM</span></header>
+<main>
+<nav aria-label="Menu">
+<button data-page="daily" aria-current="true">Rekap Harian</button>
+<button data-page="form">Form Capaian</button>
+<button data-page="weekly">Evaluasi Mingguan</button>
+</nav>
+<p>Data tersimpan di browser perangkat ini.</p>
+<div id="message" class="notice" role="status"></div>
+<section id="screen"></section>
+</main>
+<dialog id="detail"></dialog>
+<script type="application/json" id="roster">
+[["CS 001", "ANI KURNIASIH", "DMF 1"], ["CS 002", "ARSIH", "DMF 1"], ["CS 003", "EKAWATI", "DMF 1"], ["CS 004", "EUIS SETIAWATI", "DMF 1"], ["CS 005", "FAJARIAH", "DMF 1"], ["CS 006", "FARIQ", "DMF 1"], ["CS 007", "FITRI", "DMF 1"], ["CS 008", "IKA ROSMAYA", "DMF 1"], ["CS 009", "IYUM PRISNAWATI", "DMF 1"], ["CS 010", "KORIAH", "DMF 1"], ["CS 011", "KURNITI", "DMF 1"], ["CS 012", "MANISAH", "DMF 1"], ["CS 013", "MOH MA'MUN", "DMF 1"], ["CS 014", "NANI SAMANIAH", "DMF 1"], ["CS 015", "NENIH NURAENI", "DMF 1"], ["CS 016", "PUJI ASTUTI", "DMF 1"], ["CS 017", "RISMA", "DMF 1"], ["CS 018", "SAHATI", "DMF 1"], ["CS 019", "SITI MAEMUNAH", "DMF 1"], ["CS 020", "SITI SALAMAH", "DMF 1"], ["CS 021", "SUJIYEM", "DMF 1"], ["CS 022", "SUPARMI", "DMF 1"], ["CS 023", "SUPRIYANTI", "DMF 1"], ["CS 024", "SUWARTI", "DMF 1"], ["CS 025", "TITIN SUPRIYATI", "DMF 1"], ["CS 026", "UMI SALAMAH", "DMF 1"], ["CS 027", "UNAH", "DMF 1"], ["CS 028", "ZAHROTUN", "DMF 1"], ["CS 029", "AISYAH", "DMF 2"], ["CS 030", "ATI", "DMF 2"], ["CS 031", "BAI KUSMIATI", "DMF 2"], ["CS 032", "BARIYAH", "DMF 2"], ["CS 033", "CUCU", "DMF 2"], ["CS 034", "DADAN", "DMF 2"], ["CS 035", "EKO TASKA", "DMF 2"], ["CS 036", "ELIS", "DMF 2"], ["CS 037", "ETI NURHAYATI", "DMF 2"], ["CS 038", "EVI", "DMF 2"], ["CS 039", "KOMARIYAH", "DMF 2"], ["CS 040", "LILIS YUNENGSIH", "DMF 2"], ["CS 041", "NUNUNG", "DMF 2"], ["CS 042", "NURJANI", "DMF 2"], ["CS 043", "ONENG", "DMF 2"], ["CS 044", "ROJIYAH", "DMF 2"], ["CS 045", "RUSMIATI", "DMF 2"], ["CS 046", "RUSTINAH", "DMF 2"], ["CS 047", "SAODAH", "DMF 2"], ["CS 048", "SITI ANNISA", "DMF 2"], ["CS 049", "SUDIRMAN", "DMF 2"], ["CS 050", "TAUFIK", "DMF 2"], ["CS 051", "TITIN RIYANAH", "DMF 2"], ["CS 052", "WAWAN SETIAWAN", "DMF 2"], ["CS 053", "YATI", "DMF 2"], ["CS 054", "YETI SUYETMI", "DMF 2"], ["CS 055", "ABDURROHIM", "DMF 3"], ["CS 056", "AFFIFAH", "DMF 3"], ["CS 057", "AGUS SUTOPO", "DMF 3"], ["CS 058", "AHMAD ZARNUJI", "DMF 3"], ["CS 059", "ASIKIN", "DMF 3"], ["CS 060", "ASNAWATI", "DMF 3"], ["CS 061", "Ayi", "DMF 3"], ["CS 062", "DARYATI", "DMF 3"], ["CS 063", "HARUN", "DMF 3"], ["CS 064", "IRIN SUPARJO", "DMF 3"], ["CS 065", "LUKMAN", "DMF 3"], ["CS 066", "malika", "DMF 3"], ["CS 067", "MISPAN", "DMF 3"], ["CS 068", "MOHAMAD SOLEH", "DMF 3"], ["CS 069", "MUGIANTO", "DMF 3"], ["CS 070", "MUSTOFA", "DMF 3"], ["CS 071", "NENDI KUSNENDI", "DMF 3"], ["CS 072", "NUNUNG TOFAN", "DMF 3"], ["CS 073", "NURSAMSU", "DMF 3"], ["CS 074", "RACHMAT KARTOLO", "DMF 3"], ["CS 075", "RISUN", "DMF 3"], ["CS 076", "RND", "DMF 3"], ["CS 077", "SALIMAH", "DMF 3"], ["CS 078", "SARIPUDIN", "DMF 3"], ["CS 079", "SLAMET", "DMF 3"], ["CS 080", "SODIKIN", "DMF 3"], ["CS 081", "SUGIYO", "DMF 3"], ["CS 082", "SUKARMAN", "DMF 3"], ["CS 083", "SUNARTO", "DMF 3"], ["CS 084", "SUPADI", "DMF 3"], ["CS 085", "SYAEFUL HADI", "DMF 3"], ["CS 086", "Tatang", "DMF 3"], ["CS 087", "TIARA", "DMF 3"], ["CS 088", "TURMINTO", "DMF 3"], ["CS 089", "UDIONO", "DMF 3"], ["CS 090", "Wandi", "DMF 3"], ["CS 091", "WAWAN SETIAWAN", "DMF 3"], ["CS 092", "WINARDI", "DMF 3"], ["CS 093", "YUSMAN", "DMF 3"], ["CS 094", "Zaenal", "DMF 3"]]</script>
+<script>
+'use strict';
+
+const activities = [
+  ['Ajakan Grup Sedekah Shubuh', 20],
+  ['Tanya Kabar', 50],
+  ['Interaksi dengan Seluruh Donatur', 20],
+  ['Follow-up Potensial', 20],
+  ['Buat Status', 3],
+  ['MSD (Make Sure Donatur)', 5],
+  ['Kirim LPJ', null],
+  ['Janji Transfer', 10]
+];
+const roster = JSON.parse(document.getElementById('roster').textContent);
+const attendanceChoices = [['', 'Belum dicek'], ['Hadir', 'Hadir'], ['Tidak Hadir', 'Tidak Hadir']];
+const storageKey = 'yapepam-laporan-harian-cs-v1';
+const byId = id => document.getElementById(id);
+const screen = byId('screen');
+const detail = byId('detail');
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c =>
+  ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Jakarta'}).format(new Date());
+const dateText = new Intl.DateTimeFormat('id-ID',{dateStyle:'full',timeZone:'UTC'});
+const dailyKey = (date, code) => date + '|' + code;
+const weekStart = date => {
+  const day = new Date(date);
+  day.setUTCDate(day.getUTCDate() - (day.getUTCDay() + 6) % 7);
+  return day.toISOString().slice(0,10);
+};
+const shiftDate = (date, offset) => {
+  const day = new Date(date);
+  day.setUTCDate(day.getUTCDate() + offset);
+  return day.toISOString().slice(0,10);
+};
+let data = {daily:{}, weekly:{}};
+let storageReady = true;
+try {
+  localStorage.setItem(storageKey + '-check', '1');
+  localStorage.removeItem(storageKey + '-check');
+  const saved = localStorage.getItem(storageKey);
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    if (!parsed.daily || !parsed.weekly) throw new Error();
+    data = parsed;
+  }
+} catch {
+  storageReady = false;
+}
+
+let page = 'daily', day = today, week = weekStart(today);
+let selected = roster[0][0];
+let team = '', search = '', statusFilter = '';
+function reportMessage(text, error = false, target = byId('message')) {
+  target.textContent = text;
+  target.classList.toggle('error', error);
+}
+function save(section, key, patch, target) {
+  if (!storageReady) {
+    reportMessage('Penyimpanan browser tidak tersedia. Coba buka file di Chrome pada jendela biasa.', true, target);
+    return false;
+  }
+  const updated = {...data, [section]:{...data[section], [key]:{...data[section][key], ...patch}}};
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(updated));
+    data = updated;
+    return true;
+  } catch {
+    reportMessage('Data gagal disimpan. Periksa ruang penyimpanan dan pengaturan browser.', true, target);
+    return false;
+  }
+}
+function options(items, current) {
+  return items.map(([value, label]) =>
+    '<option value="' + escapeHtml(value) + '"' + (value === current ? ' selected' : '') + '>' +
+    escapeHtml(label) + '</option>').join('');
+}
+function personOptions() {
+  return options(roster.map(([code,name,team]) => [code, name + ' · ' + team + ' · ' + code]), selected);
+}
+function dateInput(id, label, value) {
+  return '<label>' + label + '<input type="date" id="' + id + '" value="' + value +
+    '" max="' + today + '" required></label>';
+}
+function onDateChange(id, action) {
+  byId(id).onchange = event => {
+    if (event.target.validity.valid) action(event.target.value);
+  };
+}
+function activityTable(record) {
+  return '<div class="scroll"><table><thead><tr><th>Aktivitas</th><th>Target</th><th>Capaian</th><th>Persentase</th></tr></thead><tbody>' +
+    activities.map(([name,target],i) => {
+      const count = record?.numbers?.[i];
+      const percent = target && count !== undefined ? (count / target).toLocaleString('id-ID',{style:'percent',maximumFractionDigits:1}) : '–';
+      return '<tr><td>' + name + '</td><td>' + (target ?? '–') + '</td><td>' +
+        (count ?? '–') + '</td><td>' + percent + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
+function dailyPage() {
+  const records = roster.map(([code]) => data.daily[dailyKey(day, code)]);
+  const sent = records.filter(r => r?.numbers).length;
+  const present = records.filter(r => r?.attendance === 'Hadir').length;
+  const counters = [['Total CS',roster.length],['Sudah lapor',sent],['Belum lapor',roster.length-sent],['Hadir Zoom',present]];
+  screen.innerHTML = '<h1>Rekap Harian</h1><p>Absensi dan pembahasan Zoom pukul 19.30 WIB.</p><div class="metrics">' +
+    counters.map(([label,count])=>'<div class="metric"><strong>'+count+'</strong>'+label+'</div>').join('') +
+    '</div><div class="toolbar">' + dateInput('day','Tanggal laporan',day) +
+    '<label>DMF<select id="team">' + options([['','Semua DMF'],...['DMF 1','DMF 2','DMF 3'].map(t=>[t,t])],team) + '</select></label>' +
+    '<label>Cari CS<input type="search" id="search" value="' + escapeHtml(search) + '" placeholder="Nama atau kode"></label>' +
+    '<label>Status laporan<select id="statusFilter">' + options([['','Semua status'],['sent','Sudah Lapor'],['missing','Belum Lapor']],statusFilter) +
+    '</select></label></div><div class="card scroll"><table><thead><tr><th>Nama CS</th><th>Status laporan</th><th>Di bawah target</th><th>Kehadiran Zoom</th><th></th></tr></thead><tbody id="dailyRows"></tbody></table></div>';
+  onDateChange('day', value => { day = value; dailyPage(); });
+  byId('team').onchange = e => { team = e.target.value; fillDailyRows(); };
+  byId('search').oninput = e => { search = e.target.value; fillDailyRows(); };
+  byId('statusFilter').onchange = e => { statusFilter = e.target.value; fillDailyRows(); };
+  fillDailyRows();
+}
+function fillDailyRows() {
+  const body = byId('dailyRows');
+  body.innerHTML = roster.filter(([code,name,dmf]) => {
+    const sent = !!data.daily[dailyKey(day, code)]?.numbers;
+    return (!team || team === dmf) && (code + ' ' + name).toLowerCase().includes(search.trim().toLowerCase()) &&
+      (!statusFilter || sent === (statusFilter === 'sent'));
+  }).map(([code,name,dmf]) => {
+    const record = data.daily[dailyKey(day, code)];
+    const sent = !!record?.numbers;
+    const below = sent ? activities.filter(([,target],i)=>target !== null && record.numbers[i] < target).length : '–';
+    return '<tr><td><strong>' + escapeHtml(name) + '</strong><br><small>' + escapeHtml(code + ' · ' + dmf) +
+      '</small></td><td><span class="pill ' + (sent ? '' : 'pending') + '">' + (sent ? 'Sudah Lapor' : 'Belum Lapor') +
+      '</span></td><td>' + below + '</td><td><select aria-label="Kehadiran ' + escapeHtml(name) + '" data-absensi="' + code + '">' +
+      options(attendanceChoices,record?.attendance ?? '') + '</select></td><td><button type="button" data-open="' + code + '">Buka laporan</button></td></tr>';
+  }).join('') || '<tr><td colspan="5">Tidak ada CS yang cocok dengan filter.</td></tr>';
+  body.querySelectorAll('[data-open]').forEach(button => button.onclick = () => openDaily(button.dataset.open));
+  body.querySelectorAll('[data-absensi]').forEach(select => select.onchange = () => {
+    if (save('daily',dailyKey(day,select.dataset.absensi),{attendance:select.value})) {
+      dailyPage();
+      reportMessage('Kehadiran tersimpan.');
+    } else fillDailyRows();
+  });
+}
+function openDaily(code) {
+  const name = roster.find(row=>row[0]===code)[1];
+  const key = dailyKey(day,code);
+  const record = data.daily[key];
+  detail.innerHTML = '<div class="actions"><button id="closeDetail">Tutup</button></div><h2>' + escapeHtml(name) +
+    '</h2><p>' + dateText.format(new Date(day)) + '</p>' + activityTable(record) +
+    '<form id="notes" class="stack"><label>Keterangan Zoom<textarea name="notes" rows="3" maxlength="2000" placeholder="Tulis aktivitas, hambatan, dan upaya yang disampaikan.">' +
+    escapeHtml(record?.notes) + '</textarea></label><div class="actions"><button class="primary" type="submit">Simpan keterangan</button>' +
+    '<button type="button" id="editNumbers">Input atau koreksi capaian</button></div></form><p id="detailMessage" role="status"></p>';
+  byId('closeDetail').onclick = () => detail.close();
+  byId('editNumbers').onclick = () => { selected = code; detail.close(); navigate('form'); };
+  byId('notes').onsubmit = e => {
+    e.preventDefault();
+    if (save('daily',key,{notes:new FormData(e.currentTarget).get('notes')},byId('detailMessage'))) {
+      reportMessage('Keterangan tersimpan.',false,byId('detailMessage'));
+    }
+  };
+  detail.showModal();
+}
+function formPage() {
+  const current = data.daily[dailyKey(day,selected)]?.numbers;
+  screen.innerHTML = '<h1>Form Capaian</h1><p>Isi delapan angka. Masukkan 0 bila aktivitas tidak dilakukan.</p>' +
+    '<div class="toolbar">' + dateInput('day','Tanggal laporan',day) + '<label>Nama CS<select id="person">' +
+    personOptions() + '</select></label></div><form id="numbers" class="card stack"><div class="grid">' +
+    activities.map(([name,target],i)=>'<label>'+ name + ' <small>Target ' + (target ?? '–') +
+      '</small><input name="n'+i+'" type="number" inputmode="numeric" min="0" max="99999" step="1" required value="' +
+      (current?.[i] ?? '') + '"></label>').join('') +
+    '</div><div><button class="primary" type="submit">' + (current ? 'Simpan perubahan' : 'Simpan laporan') + '</button></div></form>';
+  bindPerson(() => formPage());
+  onDateChange('day', value => { day=value; formPage(); });
+  byId('numbers').onsubmit = e => {
+    e.preventDefault();
+    const input = new FormData(e.currentTarget);
+    const numbers = activities.map((_,i)=>Number(input.get('n'+i)));
+    if (save('daily',dailyKey(day,selected),{numbers})) {
+      formPage();
+      reportMessage('Laporan tersimpan untuk ' + selected + '.');
+    }
+  };
+}
+function bindPerson(render) {
+  byId('person').onchange = e => { selected = e.target.value; reportMessage(''); render(); };
+}
+function weeklyPage() {
+  const key = dailyKey(week,selected);
+  const saved = data.weekly[key];
+  const days = Array.from({length:7},(_,i)=>shiftDate(week,i));
+  screen.innerHTML = '<h1>Evaluasi Mingguan</h1><p>Cocokkan angka laporan dengan aktivitas di HP CS saat kelas offline.</p>' +
+    '<div class="toolbar">' + dateInput('week','Tanggal dalam minggu',week) +
+    '<label>Nama CS<select id="person">' + personOptions() + '</select></label></div>' +
+    '<div class="stack"><section class="card"><h2>Riwayat Senin–Minggu</h2>' +
+    days.map(d=>{
+      const record = data.daily[dailyKey(d,selected)];
+      const status = d > today ? 'Belum tiba' : record?.numbers ? 'Sudah Lapor' : 'Belum Lapor';
+      return '<details><summary>' + dateText.format(new Date(d)) + ' · ' + status +
+        (record?.attendance ? ' · ' + escapeHtml(record.attendance) : '') + '</summary>' + activityTable(record) +
+        (record?.notes ? '<p class="wrap">' + escapeHtml(record.notes) + '</p>' : '') + '</details>';
+    }).join('') +
+    '</section><form id="review" class="card stack"><h2>Hasil kelas offline</h2><div class="grid"><label>Hasil cek HP<select name="audit">' +
+    options([['','Belum diperiksa'],['Sesuai','Sesuai'],['Ada Selisih','Ada Selisih']],saved?.audit ?? '') +
+    '</select></label><label>Grade manual<input maxlength="30" name="grade" value="' + escapeHtml(saved?.grade) +
+    '"></label></div><label>Catatan evaluasi<textarea name="notes" maxlength="2000" rows="3">' +
+    escapeHtml(saved?.notes) + '</textarea></label><div><button type="submit" class="primary">Simpan evaluasi</button></div></form></div>';
+  onDateChange('week', value => { week=weekStart(value); weeklyPage(); });
+  bindPerson(weeklyPage);
+  byId('review').onsubmit = e => {
+    e.preventDefault();
+    if (save('weekly',key,Object.fromEntries(new FormData(e.currentTarget)))) reportMessage('Evaluasi mingguan tersimpan.');
+  };
+}
+function navigate(next) {
+  page = next;
+  document.querySelectorAll('[data-page]').forEach(button => button.setAttribute('aria-current', String(button.dataset.page === page)));
+  reportMessage(storageReady ? '' : 'Penyimpanan lokal tidak tersedia di browser ini.', !storageReady);
+  ({daily:dailyPage,form:formPage,weekly:weeklyPage})[page]();
+}
+document.querySelectorAll('[data-page]').forEach(button => button.onclick = () => navigate(button.dataset.page));
+navigate('daily');
+</script>
+</body>
+</html>

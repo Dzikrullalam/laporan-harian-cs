@@ -1,0 +1,20 @@
+{
+  "name": "laporan-harian-cs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check public/app.js && node --check public/firebase-client.js",
+    "test:rules": "npx -y firebase-tools@latest emulators:exec --only firestore --project demo-laporan-harian-cs \"node --test tests/firestore.rules.test.mjs\"",
+    "emulators": "npx -y firebase-tools@latest emulators:start --only firestore,hosting --project demo-laporan-harian-cs",
+    "seed:demo": "node scripts/seed-demo.mjs",
+    "deploy": "npx -y firebase-tools@latest deploy --only firestore,hosting --project laporan-harian-cs-1189f",
+    "test:ui": "node --test tests/app.test.mjs"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "firebase": "^12.19.0",
+    "firebase-tools": "^15.36.0",
+    "jsdom": "^31.0.1"
+  }
+}

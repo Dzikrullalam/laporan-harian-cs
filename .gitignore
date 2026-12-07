@@ -1,0 +1,11 @@
+.firebase/
+firebase-debug.log*
+node_modules/
+.DS_Store
+dist/
+
+firestore-debug.log*
+ui-debug.log*
+*.zip
+
+.access-link
