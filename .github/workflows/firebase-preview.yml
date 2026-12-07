@@ -41,6 +41,6 @@ jobs:
           unset FIREBASE_SERVICE_ACCOUNT
           export GOOGLE_APPLICATION_CREDENTIALS="$key"
           cd "$RUNNER_TEMP/hosting-preview"
-          "$GITHUB_WORKSPACE/node_modules/.bin/firebase" hosting:channel:deploy "$CHANNEL" --project laporan-harian-cs-1189f --expires 7d --non-interactive --json > "$RUNNER_TEMP/preview.json"
+          "$GITHUB_WORKSPACE/node_modules/.bin/firebase" hosting:channel:deploy "$CHANNEL" --project laporan-harian-cs-1189f --expires 7d --no-authorized-domains --non-interactive --json > "$RUNNER_TEMP/preview.json"
           url=$(node -p 'Object.values(require(process.argv[1]).result)[0].url' "$RUNNER_TEMP/preview.json")
           printf '[Buka preview Firebase Hosting](%s)\n' "$url" >> "$GITHUB_STEP_SUMMARY"
